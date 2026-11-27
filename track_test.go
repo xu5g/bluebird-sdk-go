@@ -23,7 +23,7 @@ func TestTrack_GetTracks(t *testing.T) {
 // TestTrack_TrackUpdate 更新轨迹数据
 func TestTrack_TrackUpdate(t *testing.T) {
 	query := &query.TracksUpdateQuery{
-		Id:         0,
+		Id:         "0",
 		PrimaryKey: "000",
 		IsIgnore:   0,
 	}

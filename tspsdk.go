@@ -217,3 +217,10 @@ func (p *Tsp) Speaker() *Speaker {
 		Cfg: p.Cfg,
 	}
 }
+
+// LED显示屏（晟昊控制卡 shled）
+func (p *Tsp) Display() *Display {
+	return &Display{
+		Cfg: p.Cfg,
+	}
+}

@@ -138,6 +138,9 @@ const (
 	/** 音箱（IP网络广播系统 lyds） **/
 	TspSpeakerSpeechText = "/tsp/speaker/speech/text" // 文本转语音播放(TTS)，别名 tsp.speaker.speech.text
 
+	/** LED显示屏（晟昊控制卡 shled） **/
+	TspDisplayText = "/tsp/display/text" // 内码文字下发(按素材UID)，别名 tsp.display.text
+
 	/** 健康提醒 **/
 	TSPHealthremindPath = "/tsp/healthremind"              // 获取喝水列表
 	TSPWaterrecordsPath = "/tsp/healthremind/waterrecords" // 获取喝水列表
