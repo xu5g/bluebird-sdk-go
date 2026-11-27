@@ -139,7 +139,8 @@ const (
 	TspSpeakerSpeechText = "/tsp/speaker/speech/text" // 文本转语音播放(TTS)，别名 tsp.speaker.speech.text
 
 	/** LED显示屏（晟昊控制卡 shled） **/
-	TspDisplayText = "/tsp/display/text" // 内码文字下发(按素材UID)，别名 tsp.display.text
+	TspDisplayText   = "/tsp/display/text"   // 内码文字下发(按素材UID)，别名 tsp.display.text
+	TspDisplayScreen = "/tsp/display/screen" // 开关屏(0x51亮屏/0x52息屏)，别名 tsp.display.screen
 
 	/** 健康提醒 **/
 	TSPHealthremindPath = "/tsp/healthremind"              // 获取喝水列表

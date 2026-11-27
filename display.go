@@ -48,3 +48,28 @@ func (p *Display) SetText(query *query.DisplaySetTextQuery) *result.Result {
 	}
 	return resData
 }
+
+// LED显示屏-开关屏（晟昊shled 0x51亮屏 / 0x52息屏）
+func (p *Display) SetScreen(query *query.DisplaySetScreenQuery) *result.Result {
+	var data = make(map[string]interface{})
+	data["imei_sn"] = query.ImeiSn
+	data["on"] = query.On
+	res, err := p.Cfg.HttpClient.SetMethod("post").SetUrl(p.Cfg.HttpClient.GateWay + util.TspDisplayScreen).SetData(data).HttpRequest()
+	if err != nil {
+		return &result.Result{
+			Status:  1,
+			Message: err.Error(),
+		}
+	}
+	jsonString := res.MustToJsonString()
+
+	var resData = new(result.Result)
+	err = json.Unmarshal([]byte(jsonString), resData)
+	if err != nil {
+		return &result.Result{
+			Status:  1,
+			Message: err.Error(),
+		}
+	}
+	return resData
+}

@@ -19,3 +19,10 @@ type DisplayTextItem struct {
 	Font    int    // 高4位字体(1宋2楷3黑4隶5行) 低4位字号(0-12号/1-16号/.../7-96号)，0默认0x11(宋体16)
 	Storage int    // 存储方式：0默认掉电不保存(RAM,可高频刷新) 1掉电保存(flash,频繁写入损坏存储芯片，仅低频长期通知用)
 }
+
+// LED显示屏-开关屏（tsp.display.screen，POST /tsp/display/screen）
+// 晟昊(shled)控制卡：0x51 开启显示 / 0x52 熄灭显示
+type DisplaySetScreenQuery struct {
+	ImeiSn string // 设备号（控制卡8字节内部码hex大写，即平台建档imei_sn），必填，长度不超过20
+	On     int    // 1开启显示(亮屏) 0熄灭显示(息屏)，必填
+}
