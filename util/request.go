@@ -95,11 +95,11 @@ func (p *Request) post() (*gjson.Json, error) {
 	client.SetHeader("transid", fmt.Sprintf("%s%s%s", p.AppKey, gtime.Now().Format("YmdHis"), grand.Digits(12)))
 
 	res, err := client.Post(context.TODO(), p.Url, p.Data)
-	if res.StatusCode != 200 {
-		return nil, errors.New(res.Status)
-	}
 	if err != nil {
 		return nil, err
+	}
+	if res.StatusCode != 200 {
+		return nil, errors.New(res.Status)
 	}
 	context := res.ReadAllString()
 	json := gjson.New(context)
@@ -125,11 +125,11 @@ func (p *Request) put() (*gjson.Json, error) {
 	client.SetHeader("transid", fmt.Sprintf("%s%s%s", p.AppKey, gtime.Now().Format("YmdHis"), grand.Digits(12)))
 
 	res, err := client.Put(context.TODO(), p.Url, p.Data)
-	if res.StatusCode != 200 {
-		return nil, errors.New(res.Status)
-	}
 	if err != nil {
 		return nil, err
+	}
+	if res.StatusCode != 200 {
+		return nil, errors.New(res.Status)
 	}
 	context := res.ReadAllString()
 	json := gjson.New(context)
