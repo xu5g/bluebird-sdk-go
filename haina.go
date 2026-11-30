@@ -2,6 +2,7 @@ package tspsdk
 
 import (
 	"encoding/json"
+	"net/url"
 	"github.com/xu5g/bluebird-sdk-go/v2/query"
 	"github.com/xu5g/bluebird-sdk-go/v2/result"
 	"github.com/xu5g/bluebird-sdk-go/v2/util"
@@ -42,9 +43,10 @@ func (p *Haina) TriggerVideo(query *query.HainaVideoTriggerQuery) *result.HainaV
 
 // 海纳摄像头-按task_id查询取视频任务结果(pending/success/failed), 业务层轮询
 func (p *Haina) GetVideoResult(query *query.HainaVideoResultQuery) *result.HainaVideoResultResult {
-	var data = make(map[string]interface{})
-	data["task_id"] = query.TaskId
-	res, err := p.Cfg.HttpClient.SetMethod("get").SetUrl(p.Cfg.HttpClient.GateWay + util.TspHainaVideoResult).SetData(data).HttpRequest()
+	// GET 参数必须拼进 URL：util.Request.get() 不携带 SetData 的内容（与其余 GET 接口一致）
+	params := url.Values{}
+	params.Set("task_id", query.TaskId)
+	res, err := p.Cfg.HttpClient.SetMethod("get").SetUrl(p.Cfg.HttpClient.GateWay + util.TspHainaVideoResult + "?" + params.Encode()).HttpRequest()
 	if err != nil {
 		return &result.HainaVideoResultResult{
 			Result: result.Result{
