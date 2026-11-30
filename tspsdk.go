@@ -224,3 +224,10 @@ func (p *Tsp) Display() *Display {
 		Cfg: p.Cfg,
 	}
 }
+
+// 海纳人脸摄像头（取视频）
+func (p *Tsp) Haina() *Haina {
+	return &Haina{
+		Cfg: p.Cfg,
+	}
+}

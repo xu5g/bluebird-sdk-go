@@ -1,0 +1,67 @@
+package tspsdk
+
+import (
+	"encoding/json"
+	"github.com/xu5g/bluebird-sdk-go/v2/query"
+	"github.com/xu5g/bluebird-sdk-go/v2/result"
+	"github.com/xu5g/bluebird-sdk-go/v2/util"
+)
+
+type Haina struct {
+	Cfg *Config
+}
+
+// 海纳摄像头-异步触发获取[StartTime,EndTime]区间录像(区间≤10秒), 立即返回task_id(pending),
+// 设备转码完成后由tsp转存七牛, 经 GetVideoResult 轮询结果
+func (p *Haina) TriggerVideo(query *query.HainaVideoTriggerQuery) *result.HainaVideoTriggerResult {
+	var data = make(map[string]interface{})
+	data["device_id"] = query.DeviceId
+	data["start_time"] = query.StartTime
+	data["end_time"] = query.EndTime
+	res, err := p.Cfg.HttpClient.SetMethod("post").SetUrl(p.Cfg.HttpClient.GateWay + util.TspHainaVideoGet).SetData(data).HttpRequest()
+	if err != nil {
+		return &result.HainaVideoTriggerResult{
+			Result: result.Result{
+				Status:  1,
+				Message: err.Error(),
+			},
+		}
+	}
+	var resData = new(result.HainaVideoTriggerResult)
+	err = json.Unmarshal([]byte(res.MustToJsonString()), resData)
+	if err != nil {
+		return &result.HainaVideoTriggerResult{
+			Result: result.Result{
+				Status:  1,
+				Message: err.Error(),
+			},
+		}
+	}
+	return resData
+}
+
+// 海纳摄像头-按task_id查询取视频任务结果(pending/success/failed), 业务层轮询
+func (p *Haina) GetVideoResult(query *query.HainaVideoResultQuery) *result.HainaVideoResultResult {
+	var data = make(map[string]interface{})
+	data["task_id"] = query.TaskId
+	res, err := p.Cfg.HttpClient.SetMethod("get").SetUrl(p.Cfg.HttpClient.GateWay + util.TspHainaVideoResult).SetData(data).HttpRequest()
+	if err != nil {
+		return &result.HainaVideoResultResult{
+			Result: result.Result{
+				Status:  1,
+				Message: err.Error(),
+			},
+		}
+	}
+	var resData = new(result.HainaVideoResultResult)
+	err = json.Unmarshal([]byte(res.MustToJsonString()), resData)
+	if err != nil {
+		return &result.HainaVideoResultResult{
+			Result: result.Result{
+				Status:  1,
+				Message: err.Error(),
+			},
+		}
+	}
+	return resData
+}
