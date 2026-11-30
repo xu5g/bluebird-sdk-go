@@ -2,10 +2,11 @@ package tspsdk
 
 import (
 	"encoding/json"
-	"net/url"
 	"github.com/xu5g/bluebird-sdk-go/v2/query"
 	"github.com/xu5g/bluebird-sdk-go/v2/result"
 	"github.com/xu5g/bluebird-sdk-go/v2/util"
+	"net/url"
+	"time"
 )
 
 type Haina struct {
@@ -19,7 +20,9 @@ func (p *Haina) TriggerVideo(query *query.HainaVideoTriggerQuery) *result.HainaV
 	data["device_id"] = query.DeviceId
 	data["start_time"] = query.StartTime
 	data["end_time"] = query.EndTime
-	res, err := p.Cfg.HttpClient.SetMethod("post").SetUrl(p.Cfg.HttpClient.GateWay + util.TspHainaVideoGet).SetData(data).HttpRequest()
+	// tsp 触发接口在 set_video_url 缓存未命中(1h)时会同步下发设备指令并等 5s ack，冷缓存+设备未及时 ack
+	// 时 tsp 端响应 >5s，SDK 默认 5s 客户端超时会先到（"触发取视频失败:context deadline exceeded"），放宽到 15s
+	res, err := p.Cfg.HttpClient.SetMethod("post").SetUrl(p.Cfg.HttpClient.GateWay + util.TspHainaVideoGet).SetData(data).SetTimeout(15 * time.Second).HttpRequest()
 	if err != nil {
 		return &result.HainaVideoTriggerResult{
 			Result: result.Result{

@@ -20,6 +20,7 @@ type Request struct {
 	Method  string
 	Url     string
 	Data    []interface{}
+	Timeout time.Duration
 }
 
 func (p *Request) SetMethod(method string) *Request {
@@ -34,6 +35,19 @@ func (p *Request) SetUrl(url string) *Request {
 func (p *Request) SetData(data ...interface{}) *Request {
 	p.Data = data
 	return p
+}
+
+func (p *Request) SetTimeout(timeout time.Duration) *Request {
+	p.Timeout = timeout
+	return p
+}
+
+// clientTimeout per-request 超时覆盖（如海纳触发接口需 >5s），未设置时维持全局默认 5s
+func (p *Request) clientTimeout() time.Duration {
+	if p.Timeout > 0 {
+		return p.Timeout
+	}
+	return 5 * time.Second
 }
 
 func (p *Request) HttpRequest() (*gjson.Json, error) {
@@ -54,7 +68,7 @@ func (p *Request) HttpRequest() (*gjson.Json, error) {
  */
 func (p *Request) get() (*gjson.Json, error) {
 	client := g.Client()
-	client.SetTimeout(5 * time.Second)
+	client.SetTimeout(p.clientTimeout())
 	if p.Token != "" {
 		client.SetHeader("token", p.Token)
 	}
@@ -87,7 +101,7 @@ func (p *Request) get() (*gjson.Json, error) {
  */
 func (p *Request) post() (*gjson.Json, error) {
 	client := g.Client()
-	client.SetTimeout(5 * time.Second)
+	client.SetTimeout(p.clientTimeout())
 	if p.Token != "" {
 		client.SetHeader("token", p.Token)
 	}
@@ -117,7 +131,7 @@ func (p *Request) post() (*gjson.Json, error) {
  */
 func (p *Request) put() (*gjson.Json, error) {
 	client := g.Client()
-	client.SetTimeout(5 * time.Second)
+	client.SetTimeout(p.clientTimeout())
 	if p.Token != "" {
 		client.SetHeader("token", p.Token)
 	}
@@ -147,7 +161,7 @@ func (p *Request) put() (*gjson.Json, error) {
  */
 func (p *Request) delete() (*gjson.Json, error) {
 	client := g.Client()
-	client.SetTimeout(5 * time.Second)
+	client.SetTimeout(p.clientTimeout())
 	if p.Token != "" {
 		client.SetHeader("token", p.Token)
 	}
