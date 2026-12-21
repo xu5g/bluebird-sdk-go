@@ -142,8 +142,9 @@ const (
 	TspDisplayText   = "/tsp/display/text"   // 内码文字下发(按素材UID)，别名 tsp.display.text
 	TspDisplayScreen = "/tsp/display/screen" // 开关屏(0x51亮屏/0x52息屏)，别名 tsp.display.screen
 
-	/** 海纳人脸摄像头（取视频，MQTT协议4.1+4.3） **/
+	/** 海纳人脸摄像头（取视频/抓拍，MQTT协议4.1+4.3+4.4） **/
 	TspHainaVideoGet    = "/tsp/haina/video/get"    // 异步触发区间取视频(区间≤10秒)，返回task_id，别名 tsp.haina.video.get
+	TspHainaImageGet    = "/tsp/haina/image/get"    // 异步触发照片抓拍上传，返回task_id，别名 tsp.haina.image.get
 
 	/** 健康提醒 **/
 	TSPHealthremindPath = "/tsp/healthremind"              // 获取喝水列表
