@@ -130,10 +130,12 @@ const (
 	TspAgoraAppcalldevice   = "/tsp/agora/appcalldevice"   // 下发APP邀请手表进行音视频通话指令
 	TspAgoraApphangupdevice = "/tsp/agora/apphangupdevice" // 下发APP挂断视频通话指令
 
-	/** 视频话机（开架易） **/
-	TspPhoneStudent       = "/tsp/kjyphone/student"        // kjy-设置学生信息(PUT)/删除学生(DELETE)，别名 tsp.kjyphone.student
-	TspPhoneParent        = "/tsp/kjyphone/parent"         // kjy-设置家长关系，别名 tsp.kjyphone.parent
-	TspPhoneParentMessage = "/tsp/kjyphone/parent/message" // kjy-家长向学生发送消息，别名 tsp.kjyphone.parent.message
+	/** 视频话机（AXD-101 / 开架易统一接口） **/
+	TspVideophoneStudent  = "/tsp/videophone/student"   // 学生信息：PUT 添加/修改，DELETE 删除
+	TspVideophoneParent   = "/tsp/videophone/parent"    // 家长关系：PUT 添加/修改，DELETE 删除
+	TspVideophoneNotice   = "/tsp/videophone/notice"    // 学校通知：PUT 发布/修改，DELETE 删除
+	TspVideophoneLeave    = "/tsp/videophone/leave"     // 学生请假：PUT 发布/修改，DELETE 删除
+	TspVideophoneMessage  = "/tsp/videophone/message"   // 家长向学生发送留言：POST
 
 	/** 音箱（IP网络广播系统 lyds） **/
 	TspSpeakerSpeechText = "/tsp/speaker/speech/text" // 文本转语音播放(TTS)，别名 tsp.speaker.speech.text
